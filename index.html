@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRL - Jacob-Roelandslyceum</title>
+    <style>
+        :root {
+            --primary-green: #7cc142;
+            --teal: #00bfa5;
+            --pink: #e91e63;
+            --orange: #ffab40;
+            --magenta: #d81b60;
+            --yellow: #fdd835;
+            --text-dark: #333;
+            --blue-close: #0288d1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-box {
+            border: 3px solid var(--primary-green);
+            border-radius: 8px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: -1px;
+        }
+
+        .logo-text {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--primary-green);
+            border-radius: 25px;
+            padding: 8px 15px;
+            width: 220px;
+            color: var(--primary-green);
+        }
+
+        .search-icon {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary-green);
+            margin-right: 10px;
+        }
+
+        .search-text {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn {
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-green);
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 12px 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .nav-item.school a { background-color: var(--primary-green); }
+        .nav-item.onderwijs a { background-color: var(--teal); }
+        .nav-item.info a { background-color: var(--pink); }
+        .nav-item.groep a { background-color: var(--orange); }
+        .nav-item.werken a { background-color: var(--magenta); }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Yellow Overlay Shape */
+        .yellow-shape {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background-color: var(--yellow);
+            z-index: 2;
+            clip-path: path('M0,0 L100%,0 C100%,20% 80%,30% 80%,50% C80%,70% 100%,80% 90%,100% L0,100% Z');
+            /* Simplified wavy shape approximation */
+            clip-path: polygon(0 0, 100% 0, 85% 15%, 95% 30%, 80% 50%, 95% 75%, 85% 100%, 0 100%); 
+            /* Using a smoother SVG path approach for better accuracy via mask or svg bg is ideal, 
+               but using a large border-radius div is easier for pure CSS without external assets */
+        }
+        
+        /* Better Yellow Shape using border-radius */
+        .yellow-blob {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 45%;
+            height: 120%;
+            background-color: var(--yellow);
+            border-radius: 0 60% 60% 0 / 0 50% 50% 0;
+            z-index: 2;
+        }
+
+        /* Speech Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            z-index: 3;
+            padding: 20px;
+            line-height: 1.2;
+        }
+
+        .bubble-green {
+            background-color: rgba(124, 193, 66, 0.9);
+            width: 280px;
+            height: 280px;
+            left: 22%;
+            top: 25%;
+            border-bottom-right-radius: 0; /* Tail effect */
+        }
+
+        .bubble-green h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .bubble-green strong {
+            font-size: 32px;
+            display: block;
+        }
+
+        .bubble-pink {
+            background-color: rgba(233, 30, 99, 0.9);
+            width: 250px;
+            height: 250px;
+            left: 35%;
+            top: 45%;
+            border-top-right-radius: 0; /* Tail effect */
+        }
+
+        .bubble-pink h2 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        /* Floating Card */
+        .floating-card {
+            position: absolute;
+            bottom: -60px;
+            right: 10%;
+            width: 480px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-image-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 32px;
+            height: 32px;
+            background-color: var(--blue-close);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--blue-close);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: #333;
+            font-size: 16px;
+        }
+
+        /* News Preview Section (Bottom) */
+        .news-section {
+            padding-top: 100px; /* Space for the floating card */
+            padding-left: 50px;
+            padding-bottom: 50px;
+        }
+
+        .news-title {
+            color: var(--primary-green);
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .yellow-blob { width: 40%; }
+            .bubble-green { left: 15%; width: 240px; height: 240px; }
+            .bubble-pink { left: 30%; width: 220px; height: 220px; }
+            .floating-card { right: 5%; width: 400px; }
+        }
+
+        @media (max-width: 992px) {
+            header { flex-direction: column; gap: 15px; }
+            .nav-list { flex-wrap: wrap; justify-content: center; }
+            .nav-item a { font-size: 14px; padding: 10px 15px; }
+            .yellow-blob { display: none; } /* Simplify for tablet */
+            .bubble { position: relative; margin: 20px auto; left: auto !important; top: auto !important; }
+            .hero { height: auto; display: flex; flex-direction: column; align-items: center; background: #eee; }
+            .hero-bg { position: relative; height: 300px; }
+            .floating-card { position: relative; bottom: auto; right: auto; margin-top: 20px; width: 90%; }
+            .news-section { padding-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-box">JRL</div>
+            <div class="logo-text">JACOB-ROELANDSLYCEUM</div>
+        </div>
+        <div class="header-actions">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <span class="search-text">Zoeken</span>
+            </div>
+            <a href="#" class="btn">Schoolgids</a>
+            <a href="#" class="btn">Contact</a>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-list">
+            <li class="nav-item school"><a href="#">Onze school</a></li>
+            <li class="nav-item onderwijs"><a href="#">Ons onderwijs</a></li>
+            <li class="nav-item info"><a href="#">Praktische info</a></li>
+            <li class="nav-item groep"><a href="#">Groep 7/8</a></li>
+            <li class="nav-item werken"><a href="#">Werken bij het JRL</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <!-- Background Image Placeholder -->
+            <img src="https://placehold.co/1920x800/666/999?text=Students+Walking" alt="School Students" class="hero-bg">
+            
+            <!-- Yellow Abstract Shape -->
+            <div class="yellow-blob"></div>
+
+            <!-- Green Speech Bubble -->
+            <div class="bubble bubble-green">
+                <h2>Ontdek jezelf<br>op het <strong>JRL!</strong></h2>
+            </div>
+
+            <!-- Pink Speech Bubble -->
+            <div class="bubble bubble-pink">
+                <h2>Samen<br>vormen<br>we de<br>toekomst</h2>
+            </div>
+
+            <!-- Floating Card -->
+            <div class="floating-card">
+                <div class="card-image-container">
+                    <img src="https://placehold.co/480x250/555/fff?text=Open+Huis+Girls" alt="Open Huis" class="card-img">
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Open Huis 2026</h3>
+                    <p class="card-text">31 Januari van 10:00 - 13:00 uur. Kom je ook?</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-section">
+            <h2 class="news-title">Nieuws</h2>
+        </section>
+    </main>
+
+</body>
+</html>
